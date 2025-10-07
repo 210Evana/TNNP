@@ -15,41 +15,59 @@ $sql = "SELECT u.*, c.course_name
         WHERE u.id = '$user_id'";
 $result = mysqli_query($conn, $sql);
 $user = mysqli_fetch_assoc($result);
+
+// Set a default for profile_pic if not set in DB
+$profile_pic = empty($user['profile_pic']) ? 'assets/images/default-profile.png' : $user['profile_pic'];
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Student Dashboard | TNNP</title>
-    <link rel="stylesheet" href="../assets/CSS/style.css">
-</head>
-<body>
-    <div class="student-container">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <h4 class="sidebar-title">TNNP Portal 💖</h4>
-            <a href="dashboard.php" class="active">🏠 Home</a>
-            <a href="profile.php">👩‍🎓 Profile</a>
-            <a href="register_units.php">🧾 Register Units</a>
-            <a href="../logout.php">🚪 Logout</a>
-        </div>
+<?php include "../includes/header.php"; ?>
 
-        <!-- Main Content -->
-        <div class="content">
-            <div class="dashboard-header">
-                <h2>Welcome, <span class="highlight"><?php echo htmlspecialchars($user['fullname']); ?></span> 🎀</h2>
-                <p>Your student space looks bright today 🌸</p>
+<?php include "../includes/sidebar.php"; ?>
+
+<div class="content">
+    <div class="dashboard-header">
+        <h2>Welcome, <span class="highlight"><?php echo htmlspecialchars($user['fullname']); ?></span> <i class="bi bi-stars"></i></h2>
+        <p>Your student space looks bright and ready for action! 🚀</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="profile-card">
+                <p class="mb-0"><strong><i class="bi bi-envelope-fill"></i> Email:</strong></p>
+                <p class="h5"><?php echo htmlspecialchars($user['email']); ?></p>
             </div>
-
-            <div class="profile-card shadow">
-                <img src="../<?php echo htmlspecialchars($user['profile_pic']); ?>" alt="Profile Picture" class="profile-pic">
-                <p><strong>Email:</strong> <?php echo htmlspecialchars($user['email']); ?></p>
-                <p><strong>Course:</strong> <?php echo htmlspecialchars($user['course_name'] ?? 'Not Assigned'); ?></p>
-                <p><strong>Year of Study:</strong> <?php echo htmlspecialchars($user['year']); ?></p>
-                <p><strong>Fee Balance:</strong> Ksh <?php echo number_format($user['fee_balance'], 2); ?></p>
+        </div>
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="profile-card">
+                <p class="mb-0"><strong><i class="bi bi-book-fill"></i> Course:</strong></p>
+                <p class="h5"><?php echo htmlspecialchars($user['course_name'] ?? 'Not Assigned'); ?></p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="profile-card">
+                <p class="mb-0"><strong><i class="bi bi-calendar-check-fill"></i> Year:</strong></p>
+                <p class="h5"><?php echo htmlspecialchars($user['year']); ?></p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="profile-card">
+                <p class="mb-0"><strong><i class="bi bi-cash-coin"></i> Fee Balance:</strong></p>
+                <p class="h5 highlight">Ksh <?php echo number_format($user['fee_balance'], 2); ?></p>
             </div>
         </div>
     </div>
-</body>
-</html>
+    
+    <div class="profile-card shadow">
+        <div class="d-flex align-items-center">
+            <img src="../<?php echo htmlspecialchars($profile_pic); ?>" alt="Profile Picture" class="profile-pic me-4">
+            <div>
+                <p>Manage your details and track your progress through the links on the side. We're here to help you succeed! <i class="bi bi-emoji-heart-eyes-fill"></i></p>
+                <a href="profile.php" class="btn btn-sm btn-primary mt-2" style="background-color: #FF5733; border-color: #FF5733;">View Full Profile</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include "../includes/footer.php"; ?>
+
+<script src="../assets/JS/script.js"></script>
