@@ -1,0 +1,218 @@
+
+/* 🌸 TNNP Pink Theme — Stable, Non-moving, with Background Image 🌸 */
+
+/* Full-page layout with centered card */
+.register-wrapper {
+  height: 100vh;
+  background: url("../images/background.jpg") center/cover no-repeat fixed; /* 👈 your image */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Card container (form box) */
+.register-card {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 35px 30px;
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+  border-top: 5px solid #ff66b2;
+  transition: none; /* 💎 stops movement */
+}
+
+/* Title text */
+.text-gradient {
+  background: linear-gradient(90deg, #ff66b2, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* Form fields */
+.form-control,
+.form-select {
+  border-radius: 8px;
+  border: 1px solid #d3c4e3;
+  font-size: 0.95rem;
+  padding: 10px;
+  background-color: #fff;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #ff66b2;
+  box-shadow: 0 0 6px rgba(255, 102, 178, 0.5);
+}
+
+/* Buttons */
+.btn-pink {
+  background: linear-gradient(135deg, #ff66b2, #a855f7);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+}
+
+.btn-pink:hover {
+  background: linear-gradient(135deg, #a855f7, #ff66b2);
+  box-shadow: 0 0 10px rgba(255, 102, 178, 0.6);
+}
+
+/* Paragraph link */
+p {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+p a {
+  color: #ff66b2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+p a:hover {
+  text-decoration: underline;
+  color: #a855f7;
+}
+
+/* Error message */
+.text-danger {
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #ff3366 !important;
+}
+
+/* Make sure input type number (year) is visible */
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+
+/* ============================= */
+/* 👁️ LOGIN + REGISTER PAGE STYLES */
+/* ============================= */
+
+.password-wrapper {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-0%);
+  cursor: pointer;
+  color: #ff66b2;
+}
+
+.form-check-label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.forgot-link {
+  color: #a855f7;
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+  color: #ff66b2;
+}
+
+
+
+/* === Student Dashboard Styling === */
+.student-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #ffe6f2, #f3e5f5);
+  font-family: "Poppins", sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, #ff99cc, #cc99ff);
+  color: #fff;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-title {
+  font-weight: bold;
+  font-size: 1.3rem;
+  margin-bottom: 25px;
+  text-align: center;
+  width: 100%;
+}
+
+.sidebar a {
+  color: #fff;
+  text-decoration: none;
+  margin: 10px 0;
+  padding: 10px 15px;
+  border-radius: 8px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Content Area */
+.content {
+  flex: 1;
+  padding: 40px;
+}
+
+.dashboard-header h2 {
+  color: #b23c8a;
+  font-weight: 700;
+}
+
+.highlight {
+  color: #ff4da6;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  max-width: 500px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  margin-top: 25px;
+  text-align: center;
+}
+
+.profile-pic {
+  width: 100px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid #ff99cc;
+}
+
+.profile-card p {
+  margin: 8px 0;
+  color: #333;
+  font-size: 0.95rem;
+}
